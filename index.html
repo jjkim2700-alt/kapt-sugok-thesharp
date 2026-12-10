@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="refresh" content="300">
+    <title>더샵청주퍼스트파크 K-apt 입찰·수의계약 실시간 모니터링</title>
+    <style>
+        :root {
+            --bg: #F8FAFC;
+            --header-bg: #0F172A;
+            --primary: #2563EB;
+            --kakao: #FEE500;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
+            line-height: 1.5;
+            padding-bottom: 50px;
+        }
+        
+        /* 모바일 최적화 상단 헤더 */
+        .app-header {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+            color: white;
+            padding: 20px 16px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .header-brand h1 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .kakao-badge {
+            background-color: var(--kakao);
+            color: #181600;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 12px;
+        }
+        .header-desc {
+            font-size: 12px;
+            color: #93C5FD;
+        }
+
+        /* 카카오톡 공유 버튼 바 */
+        .share-bar {
+            max-width: 680px;
+            margin: 12px auto;
+            padding: 0 14px;
+            display: flex;
+            gap: 8px;
+        }
+        .btn-filter {
+            flex: 1;
+            padding: 9px 4px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-filter.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* 통계 그리드 */
+        .stats-grid {
+            max-width: 680px;
+            margin: 0 auto 12px;
+            padding: 0 14px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .stat-box {
+            background: white;
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .stat-box.green { border-top: 3px solid #10B981; }
+        .stat-box.blue { border-top: 3px solid #2563EB; }
+        .stat-box.purple { border-top: 3px solid #A855F7; }
+        .stat-box.red { border-top: 3px solid #EF4444; }
+        .stat-box-num { font-size: 18px; font-weight: 800; color: #0F172A; }
+        .stat-box-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+
+        /* 피드 리스트 */
+        .feed-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+        
+        .bid-card {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 14px 15px;
+            cursor: pointer;
+            background: #FFFFFF;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .badges-row {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1E293B;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        .card-hint {
+            font-size: 11px;
+            color: #94A3B8;
+            text-align: right;
+        }
+
+        .badge {
+            padding: 2.5px 6.5px;
+            border-radius: 5px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+        .badge-blue { background: #DBEAFE; color: #1D4ED8; }
+        .badge-green { background: #D1FAE5; color: #047857; }
+        .badge-red { background: #FEE2E2; color: #B91C1C; }
+        .badge-purple { background: #F3E8FF; color: #7E22CE; }
+        .badge-gray { background: #F1F5F9; color: #475569; }
+        .badge-type { background: #EDE9FE; color: #6D28D9; }
+        .badge-warning { background: #EF4444; color: white; }
+        .badge-caution { background: #F59E0B; color: white; }
+
+        .amount-tag {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #2563EB;
+            background: #EFF6FF;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        /* 접이식 본문 */
+        .card-body {
+            padding: 14px 15px;
+            background: #F8FAFC;
+            border-top: 1px dashed #E2E8F0;
+            display: none;
+        }
+        .card-body.open {
+            display: block;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            font-size: 12.5px;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+        .meta-row {
+            font-size: 11.5px;
+            color: #64748B;
+            background: #FFFFFF;
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .risk-tags-box {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .tag-item {
+            font-size: 11.5px;
+            color: #B45309;
+            font-weight: 700;
+        }
+
+        /* 테이블 */
+        .participants-box {
+            margin-top: 10px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .participants-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .sub-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            white-space: nowrap;
+        }
+        .sub-table th {
+            background: #F1F5F9;
+            color: #475569;
+            padding: 5px 8px;
+            font-weight: 600;
+            text-align: left;
+            border-bottom: 1px solid #CBD5E1;
+        }
+        .sub-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .winner-row {
+            background: #ECFDF5;
+            font-weight: 700;
+            color: #065F46;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 20px;
+            padding: 0 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-header">
+        <div class="header-brand">
+            <h1>🏢 더샵청주퍼스트파크 입찰·수의계약</h1>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <button onclick="location.reload()" style="background:#2563EB; color:white; border:1px solid #60A5FA; border-radius:6px; padding:3px 8px; font-size:11px; cursor:pointer; font-weight:bold;">🔄 새로고침</button>
+                <span class="kakao-badge">실시간 감시</span>
+            </div>
+        </div>
+        <div class="header-desc">🟢 K-apt 공시 실시간 감시 | 2026-12-10 13:08:41 기준 (5분 자동 갱신)</div>
+    </div>
+
+    <!-- 필터 바 -->
+    <div class="share-bar">
+        <div class="btn-filter active" onclick="applyFilter('ALL', this)">전체 (37)</div>
+        <div class="btn-filter" onclick="applyFilter('PUBLIC', this)">공개입찰 (2)</div>
+        <div class="btn-filter" onclick="applyFilter('PRIVATE', this)">수의계약 (35)</div>
+        <div class="btn-filter" onclick="applyFilter('WARN', this)">감사주의 (27)</div>
+    </div>
+
+    <!-- 통계 카드 -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-box-num">37</div>
+            <div class="stat-box-lbl">전체</div>
+        </div>
+        <div class="stat-box blue">
+            <div class="stat-box-num">2</div>
+            <div class="stat-box-lbl">공개입찰</div>
+        </div>
+        <div class="stat-box purple">
+            <div class="stat-box-num">35</div>
+            <div class="stat-box-lbl">수의계약</div>
+        </div>
+        <div class="stat-box red">
+            <div class="stat-box-num">27</div>
+            <div class="stat-box-lbl">감사주의</div>
+        </div>
+    </div>
+
+    <!-- 입찰 리스트 피드 -->
+    <div class="feed-container">
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(0)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">500,000</div>
+                </div>
+                <div class="card-title">[충북] 플리마켓</div>
+                <div class="card-hint">계약업체: 올픽마켓 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-0">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최고가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-11-30</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-12-05~2026-12-05</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(5일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>올픽마켓</strong></td>
+                    <td>500,000원 (부가세 별도)원</td>
+                    <td>2026-11-30</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(1)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">2,100,000</div>
+                </div>
+                <div class="card-title">[충북] 전자출입시스템 운영 SW 재설치</div>
+                <div class="card-hint">계약업체: 에이치티엑세스주식회사 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-1">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상 4호에 해당</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-11-30</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-11-30~2026-12-10</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>에이치티엑세스주식회사</strong></td>
+                    <td>2,100,000원 (부가세 별도)원</td>
+                    <td>2026-11-30</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(2)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,395,000</div>
+                </div>
+                <div class="card-title">[충북] 전기실 정류기반 배터리 교체</div>
+                <div class="card-hint">계약업체: 필밧데리 할인매장 오송 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-2">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-11-22</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-11-22~2026-11-22</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>필밧데리 할인매장 오송</strong></td>
+                    <td>1,395,000원 (부가세 별도)원</td>
+                    <td>2026-11-22</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(3)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">800,000</div>
+                </div>
+                <div class="card-title">[충북] 발전기실 배터리 교체</div>
+                <div class="card-hint">계약업체: 필밧데리 할인매장 오송 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-3">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-11-22</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-11-22~2026-11-22</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>필밧데리 할인매장 오송</strong></td>
+                    <td>800,000원 (부가세 별도)원</td>
+                    <td>2026-11-22</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(4)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">2,800,000</div>
+                </div>
+                <div class="card-title">[충북] 저수조 청소 용역</div>
+                <div class="card-hint">계약업체: 수백환경개발 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-4">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 수의계약(재계약) 승인</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-11-03</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2027-01-01~2028-12-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>수백환경개발</strong></td>
+                    <td>2,800,000원 (부가세 별도)원</td>
+                    <td>2026-11-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
+            <div class="card-header" onclick="toggleCard(5)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-caution">🔍 검토 요망</span>
+                    </div>
+                    <div class="amount-tag">20,000,000</div>
+                </div>
+                <div class="card-title">[충북] 소방시설 자체점검 용역</div>
+                <div class="card-hint">계약업체: (주)제이에스방재 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-5">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 사업수행실적 평가 결과에 따른 수의계약(재계약) 승인</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-11-03</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2027-01-01~2028-12-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(20,000,000원)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)제이에스방재</strong></td>
+                    <td>20,000,000원 (부가세 별도)원</td>
+                    <td>2026-11-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(6)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">121,727,500</div>
+                </div>
+                <div class="card-title">[충북] 승강기유지관리 용역</div>
+                <div class="card-hint">계약업체: 한국미쓰비시엘리베이터(주) ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-6">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 수의계약 승인</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-10-07</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-11-16~2029-11-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 5천만원 이상 고액 수의계약(121,727,500원)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>한국미쓰비시엘리베이터(주)</strong></td>
+                    <td>121,727,500원 (부가세 별도)원</td>
+                    <td>2026-10-07</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(7)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,583,910</div>
+                </div>
+                <div class="card-title">[충북] 작은 도서관 신규도서 구입 승인 건</div>
+                <div class="card-hint">계약업체: 신안종합상사 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-7">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-10-01</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-10-01~2026-10-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>신안종합상사</strong></td>
+                    <td>1,583,910원 (부가세 별도)원</td>
+                    <td>2026-10-01</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(8)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,944,000</div>
+                </div>
+                <div class="card-title">[충북] 방문차량 예약서비스(프리미엄)</div>
+                <div class="card-hint">계약업체: (주)아파트허브 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-8">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-09-01</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-09-01~2029-08-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)아파트허브</strong></td>
+                    <td>1,944,000원 (부가세 별도)원</td>
+                    <td>2026-09-01</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(9)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,600,000</div>
+                </div>
+                <div class="card-title">[충북] 완속충전기 제어보드 교체</div>
+                <div class="card-hint">계약업체: (주)원익피앤이 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-9">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-08-27</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-08-27~2026-08-27</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)원익피앤이</strong></td>
+                    <td>1,600,000원 (부가세 별도)원</td>
+                    <td>2026-08-27</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(10)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,705,000</div>
+                </div>
+                <div class="card-title">[충북] 암석원 심정펌프 교체</div>
+                <div class="card-hint">계약업체: 금호전기모터 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-10">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자및사업자선정지침에 의거 수의계약 대상에 해당되며, 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-08-04</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-11-02~2026-12-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>금호전기모터</strong></td>
+                    <td>1,705,000원 (부가세 별도)원</td>
+                    <td>2026-08-04</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(11)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">812,000</div>
+                </div>
+                <div class="card-title">[충북] 승강기 부품(카 도어 헹거플레이트) 교체 공사</div>
+                <div class="card-hint">계약업체: 한국미쓰비시엘리베이터(주) ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-11">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-08-03</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-08-03~2026-08-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>한국미쓰비시엘리베이터(주)</strong></td>
+                    <td>812,000원 (부가세 별도)원</td>
+                    <td>2026-08-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(12)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,726,200</div>
+                </div>
+                <div class="card-title">[충북] 물품구입(엣지형 로고매트 21개)</div>
+                <div class="card-hint">계약업체: (주)월드그린 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-12">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자및사업자선정지침에 의거 수의계약 대상에 해당되며, 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-08-03</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-08-03~2026-08-21</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)월드그린</strong></td>
+                    <td>1,726,200원 (부가세 별도)원</td>
+                    <td>2026-08-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(13)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">4,800,000</div>
+                </div>
+                <div class="card-title">[충북] 지상 출입로(도로점용 허가 구간) 보수공사</div>
+                <div class="card-hint">계약업체: 명진그린 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-13">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 따른 수의계약 범위로서 최저가 제시</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-07-07</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-07-07~2026-07-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>명진그린</strong></td>
+                    <td>4,800,000원 (부가세 별도)원</td>
+                    <td>2026-07-07</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(14)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">2,500,000</div>
+                </div>
+                <div class="card-title">[충북] 차량출입시스템 업데이트(방문예약 차량 실시간 업데이트)</div>
+                <div class="card-hint">계약업체: (주)다온텍 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-14">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 따른 수의계약 범위로서 최저가 제시</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-07-01</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-07-01~2026-07-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)다온텍</strong></td>
+                    <td>2,500,000원 (부가세 별도)원</td>
+                    <td>2026-07-01</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(15)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">54,545,460</div>
+                </div>
+                <div class="card-title">[충북] 지능형 홈네트워크설비 유지관리</div>
+                <div class="card-hint">계약업체: 현대에이치티(주) ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-15">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 입찰공고 2회 유찰에 따른 수의계약</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-06-08</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-07-01~2031-06-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 5천만원 이상 고액 수의계약(54,545,460원)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>현대에이치티(주)</strong></td>
+                    <td>54,545,460원 (부가세 별도)원</td>
+                    <td>2026-06-08</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(16)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">2,300,000</div>
+                </div>
+                <div class="card-title">[충북] 단지 안내판 보수</div>
+                <div class="card-hint">계약업체: (주)충북디자인기획 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-16">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-06-02</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-06-03~2026-06-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(1일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)충북디자인기획</strong></td>
+                    <td>2,300,000원 (부가세 별도)원</td>
+                    <td>2026-06-02</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PUBLIC" data-status="유찰" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(17)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-red">유찰</span>
+                        <span class="badge badge-type">낙찰결과</span>
+                        
+                    </div>
+                    <div class="amount-tag">금액미정</div>
+                </div>
+                <div class="card-title">[충북] 지능형 홈네트워크설비 유지관리용역 사업자 선정</div>
+                <div class="card-hint">상세 보기 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-17">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-05-11 16:15:28</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-05-22 17:00:00</div>
+                    <div><strong>⚖️ 계약방식:</strong> 최저 낙찰</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                <span>🏢 관리업자: <strong>(주)백운에프엠</strong></span>
+                <span>📞 0432958006</span>
+                <span>🏘️ 11개동 (1112세대)</span>
+            </div>
+            
+                
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(18)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">3,410,000</div>
+                </div>
+                <div class="card-title">[충북] 주민공동시설 냉난방기 청소</div>
+                <div class="card-hint">계약업체: 사계종합괸리개발 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-18">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-05-11</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-05-11~2026-05-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>사계종합괸리개발</strong></td>
+                    <td>3,410,000원 (부가세 별도)원</td>
+                    <td>2026-05-11</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PUBLIC" data-status="유찰" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(19)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-red">유찰</span>
+                        <span class="badge badge-type">낙찰결과</span>
+                        
+                    </div>
+                    <div class="amount-tag">금액미정</div>
+                </div>
+                <div class="card-title">[충북] 지능형 홈네트워크설비 유지관리용역 사업자 선정</div>
+                <div class="card-hint">상세 보기 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-19">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-04-29 15:40:09</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-05-11 13:00:00</div>
+                    <div><strong>⚖️ 계약방식:</strong> 최저 낙찰</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                <span>🏢 관리업자: <strong>(주)백운에프엠</strong></span>
+                <span>📞 0432958006</span>
+                <span>🏘️ 11개동 (1112세대)</span>
+            </div>
+            
+                
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(20)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">2,160,000</div>
+                </div>
+                <div class="card-title">[충북] 출력장비(프린터) 렌탈서비스</div>
+                <div class="card-hint">계약업체: 썬컴정보기술 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-20">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-04-27</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-05-01~2027-04-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(4일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>썬컴정보기술</strong></td>
+                    <td>2,160,000원 (부가세 별도)원</td>
+                    <td>2026-04-27</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(21)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,320,000</div>
+                </div>
+                <div class="card-title">[충북] 지하주차장 채광창 강화유리 교체</div>
+                <div class="card-hint">계약업체: 대동강화유리 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-21">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상에 해당되며, 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-30</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2026-04-10</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>대동강화유리</strong></td>
+                    <td>1,320,000원 (부가세 별도)원</td>
+                    <td>2026-03-30</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(22)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">2,800,000</div>
+                </div>
+                <div class="card-title">[충북] 심정펌프교체공사</div>
+                <div class="card-hint">계약업체: 금호전기모터 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-22">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상에 해당되며, 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-30</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2026-04-01</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>금호전기모터</strong></td>
+                    <td>2,800,000원 (부가세 별도)원</td>
+                    <td>2026-03-30</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(23)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">25,600</div>
+                </div>
+                <div class="card-title">[충북] 전기자동차충전시설사고배상책임보험</div>
+                <div class="card-hint">계약업체: 현대해상화재보험(주) ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-23">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>현대해상화재보험(주)</strong></td>
+                    <td>25,600원 (부가세 별도)원</td>
+                    <td>2026-03-10</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(24)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">203,100</div>
+                </div>
+                <div class="card-title">[충북] 어린이놀이시설배상책임보험</div>
+                <div class="card-hint">계약업체: 삼성화재해상보험주식회사 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-24">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>삼성화재해상보험주식회사</strong></td>
+                    <td>203,100원 (부가세 별도)원</td>
+                    <td>2026-03-10</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(25)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">267,300</div>
+                </div>
+                <div class="card-title">[충북] 근로자재해보장책임보험</div>
+                <div class="card-hint">계약업체: 메리츠화재메 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-25">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>메리츠화재메</strong></td>
+                    <td>267,300원 (부가세 별도)원</td>
+                    <td>2026-03-10</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(26)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">276,300</div>
+                </div>
+                <div class="card-title">[충북] 승강기사고배상책임보험</div>
+                <div class="card-hint">계약업체: 메리츠화재 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-26">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>메리츠화재</strong></td>
+                    <td>276,300원 (부가세 별도)원</td>
+                    <td>2026-03-10</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(27)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">9,646,400</div>
+                </div>
+                <div class="card-title">[충북] 아파트 영업배상 책임보험</div>
+                <div class="card-hint">계약업체: 메리츠화재 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-27">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>메리츠화재</strong></td>
+                    <td>9,646,400원 (부가세 별도)원</td>
+                    <td>2026-03-10</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(28)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">960,000</div>
+                </div>
+                <div class="card-title">[충북] 외부회계감사</div>
+                <div class="card-hint">계약업체: 회계법인동행 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-28">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-03</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-03~2026-05-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트 (입대의)</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 0432958006</span>
+                <span>🏘️ 11개동 (1112세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>회계법인동행</strong></td>
+                    <td>960,000원 (부가세 별도)원</td>
+                    <td>2026-03-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
+            <div class="card-header" onclick="toggleCard(29)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-caution">🔍 검토 요망</span>
+                    </div>
+                    <div class="amount-tag">14,472,900</div>
+                </div>
+                <div class="card-title">[충북] 주택화재보험</div>
+                <div class="card-hint">계약업체: 메리츠화재 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-29">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-03</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(14,472,900원)</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>메리츠화재</strong></td>
+                    <td>14,472,900원 (부가세 별도)원</td>
+                    <td>2026-03-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(30)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">3,546,700</div>
+                </div>
+                <div class="card-title">[충북] 승강기 부품(스위치류) 교체</div>
+                <div class="card-hint">계약업체: 한국미쓰비시엘리베이터(주) ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-30">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-03</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-04~2026-04-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(1일, 법정10일)</span></div>
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(31)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">5,299,200</div>
+                </div>
+                <div class="card-title">[충북] 음식물종량기기 유지보수 용역 계약</div>
+                <div class="card-hint">계약업체: (주)하이브원 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-31">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 수의계약(재계약) 승인</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-02-04</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-04-01~2028-03-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)하이브원</strong></td>
+                    <td>5,299,200원 (부가세 별도)원</td>
+                    <td>2026-02-04</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(32)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">1,310,000</div>
+                </div>
+                <div class="card-title">[충북] 주차유도관제시스템 서버 교체공사</div>
+                <div class="card-hint">계약업체: (주)우리시스템 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-32">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-01-26</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-01-26~2026-01-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트 (입대의)</div>
+                </div>
+
+                
+            <div class="meta-row">
+                
+                <span>📞 0432958006</span>
+                <span>🏘️ 11개동 (1112세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 공고기간 미달(0일, 법정10일)</span><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)우리시스템</strong></td>
+                    <td>1,310,000원 (부가세 별도)원</td>
+                    <td>2026-01-26</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(33)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                    </div>
+                    <div class="amount-tag">50,300,000</div>
+                </div>
+                <div class="card-title">[충북] 조경유지관리용역</div>
+                <div class="card-hint">계약업체: (주)뿌리나무병원 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-33">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2025-12-30</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-01~2027-02-28</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+                <div class="risk-tags-box"><span class="tag-item">📌 5천만원 이상 고액 수의계약(50,300,000원)</span></div>
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(34)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">960,000</div>
+                </div>
+                <div class="card-title">[충북] 피트니스센터(헬스장) 유지관리</div>
+                <div class="card-hint">계약업체: 중부웰빙산업 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-34">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2025-12-30</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-05~2028-03-04</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+                
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
+            <div class="card-header" onclick="toggleCard(35)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-caution">🔍 검토 요망</span>
+                    </div>
+                    <div class="amount-tag">11,594,880</div>
+                </div>
+                <div class="card-title">[충북] 청소용역계약(최저임금 상승에 의한 변경계약)</div>
+                <div class="card-hint">계약업체: (주)더빌코리아 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-35">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2025-12-16</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-01-01~2026-12-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+                <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(11,594,880원)</span></div>
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
+            <div class="card-header" onclick="toggleCard(36)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        <span class="badge badge-caution">🔍 검토 요망</span>
+                    </div>
+                    <div class="amount-tag">25,384,260</div>
+                </div>
+                <div class="card-title">[충북] 통합경비시스템(최저임금변경계약)</div>
+                <div class="card-hint">계약업체: (주)에스원 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-36">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2025-12-16</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-01-01~2026-12-31</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+                <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(25,384,260원)</span></div>
+                
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="footer-note">
+        카카오톡에서 전송받은 이 파일을 누르면 스마트폰에서 즉시 열립니다.<br>
+        국토교통부 K-apt 데이터 기반 분석 리포트
+    </div>
+
+    <script>
+        function toggleCard(id) {
+            var body = document.getElementById('card-body-' + id);
+            if (body) {
+                body.classList.toggle('open');
+            }
+        }
+
+        function applyFilter(type, el) {
+            document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+
+            var cards = document.querySelectorAll('.filter-item');
+            cards.forEach(c => {
+                if (type === 'ALL') {
+                    c.style.display = 'block';
+                } else if (type === 'PUBLIC') {
+                    c.style.display = (c.getAttribute('data-category') === 'PUBLIC') ? 'block' : 'none';
+                } else if (type === 'PRIVATE') {
+                    c.style.display = (c.getAttribute('data-category') === 'PRIVATE') ? 'block' : 'none';
+                } else if (type === 'WARN') {
+                    var risk = c.getAttribute('data-risk');
+                    c.style.display = (risk === 'WARNING' || risk === 'CAUTION') ? 'block' : 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
