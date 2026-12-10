@@ -1,0 +1,37 @@
+name: K-apt Monitor (더샵청주퍼스트파크)
+
+on:
+  schedule:
+    - cron: '0 * * * *' # 매시간 정각 실행
+  workflow_dispatch: # 수동 실행 버튼 활성화
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run K-apt monitor
+        run: |
+          python main.py
+          cp reports/kapt_report_latest.html index.html
+
+      - name: Commit and push updated report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html reports/kapt_report_latest.html seen_bids.json
+          git diff --staged --quiet || (git commit -m "Update K-apt report" && git push)
