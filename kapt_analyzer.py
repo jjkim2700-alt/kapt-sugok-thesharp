@@ -23,21 +23,22 @@ def analyze_bid(bid_item, detail_info=None):
     limit_date_str = bid_item.get("limit_date", "")
     reg_date_str = bid_item.get("date", "")
 
-    # 1. 공고 기간 분석 (최소 10일 준수 여부)
+    # 1. 공고 기간 분석 (최소 10일 준수 여부 - 공개입찰만 해당)
     notice_days = None
-    try:
-        if limit_date_str and reg_date_str:
-            d_start = datetime.strptime(reg_date_str[:10], "%Y-%m-%d")
-            d_end = datetime.strptime(limit_date_str[:10], "%Y-%m-%d")
-            notice_days = (d_end - d_start).days
-            if "긴급" not in title and notice_days < 10:
-                analysis["risk_tags"].append(f"공고기간 미달({notice_days}일, 법정10일)")
-                analysis["risk_level"] = "WARNING"
-            elif "긴급" in title and notice_days < 5:
-                analysis["risk_tags"].append(f"긴급공고기간 미달({notice_days}일, 법정5일)")
-                analysis["risk_level"] = "WARNING"
-    except Exception:
-        pass
+    if bid_item.get("type_name") != "수의계약":
+        try:
+            if limit_date_str and reg_date_str:
+                d_start = datetime.strptime(reg_date_str[:10], "%Y-%m-%d")
+                d_end = datetime.strptime(limit_date_str[:10], "%Y-%m-%d")
+                notice_days = (d_end - d_start).days
+                if "긴급" not in title and notice_days < 10:
+                    analysis["risk_tags"].append(f"공고기간 미달({notice_days}일, 법정10일)")
+                    analysis["risk_level"] = "WARNING"
+                elif "긴급" in title and notice_days < 5:
+                    analysis["risk_tags"].append(f"긴급공고기간 미달({notice_days}일, 법정5일)")
+                    analysis["risk_level"] = "WARNING"
+        except Exception:
+            pass
 
     # 2. 특허 / 협약서 / 제한경쟁 알박기 키워드 분석
     restrictive_keywords = ["특허", "신기술", "협약서", "제조사", "지정", "제한경쟁"]
@@ -96,13 +97,16 @@ def analyze_bid(bid_item, detail_info=None):
         clean_amt = re.sub(r'[^\d]', '', str(amount))
         amt_val = int(clean_amt) if clean_amt.isdigit() else 0
 
-        if amt_val >= 50000000:
-            analysis["risk_tags"].append(f"5천만원 이상 고액 수의계약({amount}원)")
-            analysis["risk_level"] = "WARNING"
-        elif amt_val >= 10000000:
-            analysis["risk_tags"].append(f"1천만원 이상 수의계약({amount}원)")
-            if analysis["risk_level"] == "NORMAL":
-                analysis["risk_level"] = "CAUTION"
+        # 변경계약(최저임금 인상 등)은 신규 수의계약 금액 경고에서 제외
+        is_amendment = any(k in title for k in ["변경계약", "최저임금"])
+        if not is_amendment:
+            if amt_val >= 50000000:
+                analysis["risk_tags"].append(f"5천만원 이상 고액 수의계약({amount}원)")
+                analysis["risk_level"] = "WARNING"
+            elif amt_val >= 10000000:
+                analysis["risk_tags"].append(f"1천만원 이상 수의계약({amount}원)")
+                if analysis["risk_level"] == "NORMAL":
+                    analysis["risk_level"] = "CAUTION"
 
         if "장기수선" in title or (detail_info and "장기수선" in " ".join(detail_info.get("basic_info", {}).values())):
             analysis["risk_tags"].append("장기수선계획 공사 수의계약 - 절차 검증 필요")
