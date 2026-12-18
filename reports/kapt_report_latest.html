@@ -284,7 +284,7 @@
                 <span class="kakao-badge">실시간 감시</span>
             </div>
         </div>
-        <div class="header-desc">🟢 K-apt 공시 실시간 감시 | 2026-12-18 14:40:43 기준 (5분 자동 갱신)</div>
+        <div class="header-desc">🟢 K-apt 공시 실시간 감시 | 2026-12-18 23:21:30 기준 (5분 자동 갱신)</div>
     </div>
 
     <!-- 필터 바 -->
@@ -292,7 +292,7 @@
         <div class="btn-filter active" onclick="applyFilter('ALL', this)">전체 (35)</div>
         <div class="btn-filter" onclick="applyFilter('PUBLIC', this)">공개입찰 (2)</div>
         <div class="btn-filter" onclick="applyFilter('PRIVATE', this)">수의계약 (33)</div>
-        <div class="btn-filter" onclick="applyFilter('WARN', this)">감사주의 (10)</div>
+        <div class="btn-filter" onclick="applyFilter('WARN', this)">감사주의 (11)</div>
     </div>
 
     <!-- 통계 카드 -->
@@ -310,7 +310,7 @@
             <div class="stat-box-lbl">수의계약</div>
         </div>
         <div class="stat-box red">
-            <div class="stat-box-num">10</div>
+            <div class="stat-box-num">11</div>
             <div class="stat-box-lbl">감사주의</div>
         </div>
     </div>
@@ -381,13 +381,13 @@
             </div>
         </div>
         
-        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
             <div class="card-header" onclick="toggleCard(1)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
                         <span class="badge badge-type">수의계약</span>
-                        <span class="badge badge-warning">⚠️ 주의 필요</span>
+                        
                     </div>
                     <div class="amount-tag">2,100,000</div>
                 </div>
@@ -396,7 +396,7 @@
             </div>
 
             <div class="card-body" id="card-body-1">
-                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상 4호에 해당</div>
+                
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-11-30</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-11-30~2026-12-10</div>
@@ -405,42 +405,8 @@
                 </div>
 
                 
-            <div class="meta-row">
                 
-                <span>📞 충북 청주시 서원구 수곡로 20</span>
-                <span>🏘️ 0432958007개동 (11세대)</span>
-            </div>
-            
-                <div class="risk-tags-box"><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
                 
-            <div class="participants-box">
-                <div class="participants-title">🏢 계약 체결 업체 상세</div>
-                <div class="table-responsive">
-                    <table class="sub-table">
-                        <thead>
-                            <tr>
-                                <th>순위</th>
-                                <th>회사명</th>
-                                <th>금액</th>
-                                <th>일자</th>
-                                <th>결과</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                <tr class="winner-row">
-                    <td>1</td>
-                    <td><strong>에이치티엑세스주식회사</strong></td>
-                    <td>2,100,000원 (부가세 별도)원</td>
-                    <td>2026-11-30</td>
-                    <td>🏆 계약/낙찰</td>
-                </tr>
-                
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
             </div>
         </div>
         
@@ -585,7 +551,7 @@
             </div>
 
             <div class="card-body" id="card-body-4">
-                
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 수의계약(재계약) 승인</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-11-03</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2027-01-01~2028-12-31</div>
@@ -594,8 +560,42 @@
                 </div>
 
                 
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
                 
                 
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>수백환경개발</strong></td>
+                    <td>2,800,000원 (부가세 별도)원</td>
+                    <td>2026-11-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             </div>
         </div>
         
@@ -740,7 +740,7 @@
             </div>
 
             <div class="card-body" id="card-body-7">
-                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 대상으로서 최저가 제시업체 선정</div>
+                
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-10-01</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-10-01~2026-10-31</div>
@@ -749,42 +749,8 @@
                 </div>
 
                 
-            <div class="meta-row">
-                
-                <span>📞 충북 청주시 서원구 수곡로 20</span>
-                <span>🏘️ 0432958007개동 (11세대)</span>
-            </div>
-            
                 
                 
-            <div class="participants-box">
-                <div class="participants-title">🏢 계약 체결 업체 상세</div>
-                <div class="table-responsive">
-                    <table class="sub-table">
-                        <thead>
-                            <tr>
-                                <th>순위</th>
-                                <th>회사명</th>
-                                <th>금액</th>
-                                <th>일자</th>
-                                <th>결과</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                <tr class="winner-row">
-                    <td>1</td>
-                    <td><strong>신안종합상사</strong></td>
-                    <td>1,583,910원 (부가세 별도)원</td>
-                    <td>2026-10-01</td>
-                    <td>🏆 계약/낙찰</td>
-                </tr>
-                
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
             </div>
         </div>
         
@@ -851,13 +817,13 @@
             </div>
         </div>
         
-        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
             <div class="card-header" onclick="toggleCard(9)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
                         <span class="badge badge-type">수의계약</span>
-                        
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
                     </div>
                     <div class="amount-tag">1,600,000</div>
                 </div>
@@ -866,7 +832,7 @@
             </div>
 
             <div class="card-body" id="card-body-9">
-                
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-08-27</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-08-27~2026-08-27</div>
@@ -875,8 +841,42 @@
                 </div>
 
                 
+            <div class="meta-row">
                 
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
                 
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)원익피앤이</strong></td>
+                    <td>1,600,000원 (부가세 별도)원</td>
+                    <td>2026-08-27</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             </div>
         </div>
         
@@ -1021,7 +1021,7 @@
             </div>
 
             <div class="card-body" id="card-body-12">
-                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자및사업자선정지침에 의거 수의계약 대상에 해당되며, 최저가 제시업체 선정</div>
+                
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-08-03</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-08-03~2026-08-21</div>
@@ -1030,42 +1030,8 @@
                 </div>
 
                 
-            <div class="meta-row">
-                
-                <span>📞 충북 청주시 서원구 수곡로 20</span>
-                <span>🏘️ 0432958007개동 (11세대)</span>
-            </div>
-            
                 
                 
-            <div class="participants-box">
-                <div class="participants-title">🏢 계약 체결 업체 상세</div>
-                <div class="table-responsive">
-                    <table class="sub-table">
-                        <thead>
-                            <tr>
-                                <th>순위</th>
-                                <th>회사명</th>
-                                <th>금액</th>
-                                <th>일자</th>
-                                <th>결과</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                <tr class="winner-row">
-                    <td>1</td>
-                    <td><strong>(주)월드그린</strong></td>
-                    <td>1,726,200원 (부가세 별도)원</td>
-                    <td>2026-08-03</td>
-                    <td>🏆 계약/낙찰</td>
-                </tr>
-                
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
             </div>
         </div>
         
@@ -1147,7 +1113,7 @@
             </div>
 
             <div class="card-body" id="card-body-14">
-                
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 따른 수의계약 범위로서 최저가 제시</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-07-01</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-07-01~2026-07-31</div>
@@ -1156,8 +1122,42 @@
                 </div>
 
                 
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
                 
                 
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>(주)다온텍</strong></td>
+                    <td>2,500,000원 (부가세 별도)원</td>
+                    <td>2026-07-01</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             </div>
         </div>
         
@@ -1239,7 +1239,7 @@
             </div>
 
             <div class="card-body" id="card-body-16">
-                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-06-02</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-06-03~2026-06-30</div>
@@ -1248,42 +1248,8 @@
                 </div>
 
                 
-            <div class="meta-row">
-                
-                <span>📞 충북 청주시 서원구 수곡로 20</span>
-                <span>🏘️ 0432958007개동 (11세대)</span>
-            </div>
-            
                 
                 
-            <div class="participants-box">
-                <div class="participants-title">🏢 계약 체결 업체 상세</div>
-                <div class="table-responsive">
-                    <table class="sub-table">
-                        <thead>
-                            <tr>
-                                <th>순위</th>
-                                <th>회사명</th>
-                                <th>금액</th>
-                                <th>일자</th>
-                                <th>결과</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                <tr class="winner-row">
-                    <td>1</td>
-                    <td><strong>(주)충북디자인기획</strong></td>
-                    <td>2,300,000원 (부가세 별도)원</td>
-                    <td>2026-06-02</td>
-                    <td>🏆 계약/낙찰</td>
-                </tr>
-                
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
             </div>
         </div>
         
@@ -1311,6 +1277,12 @@
                 </div>
 
                 
+            <div class="meta-row">
+                <span>🏢 관리업자: <strong>(주)백운에프엠</strong></span>
+                <span>📞 0432958006</span>
+                <span>🏘️ 11개동 (1112세대)</span>
+            </div>
+            
                 
                 
             </div>
@@ -1540,13 +1512,13 @@
             </div>
         </div>
         
-        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
             <div class="card-header" onclick="toggleCard(22)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
                         <span class="badge badge-type">수의계약</span>
-                        
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
                     </div>
                     <div class="amount-tag">2,800,000</div>
                 </div>
@@ -1555,7 +1527,7 @@
             </div>
 
             <div class="card-body" id="card-body-22">
-                
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상에 해당되며, 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-03-30</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2026-04-01</div>
@@ -1564,8 +1536,42 @@
                 </div>
 
                 
+            <div class="meta-row">
                 
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
                 
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>금호전기모터</strong></td>
+                    <td>2,800,000원 (부가세 별도)원</td>
+                    <td>2026-03-30</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             </div>
         </div>
         
@@ -1773,35 +1779,6 @@
             </div>
 
             <div class="card-body" id="card-body-26">
-                
-                <div class="meta-grid">
-                    <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
-                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
-                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
-                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
-                </div>
-
-                
-                
-                
-            </div>
-        </div>
-        
-        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
-            <div class="card-header" onclick="toggleCard(27)">
-                <div class="header-top">
-                    <div class="badges-row">
-                        <span class="badge badge-purple">수의계약</span>
-                        <span class="badge badge-type">수의계약</span>
-                        
-                    </div>
-                    <div class="amount-tag">9,646,400</div>
-                </div>
-                <div class="card-title">[충북] 아파트 영업배상 책임보험</div>
-                <div class="card-hint">계약업체: 메리츠화재 ▼</div>
-            </div>
-
-            <div class="card-body" id="card-body-27">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
@@ -1837,7 +1814,7 @@
                 <tr class="winner-row">
                     <td>1</td>
                     <td><strong>메리츠화재</strong></td>
-                    <td>9,646,400원 (부가세 별도)원</td>
+                    <td>276,300원 (부가세 별도)원</td>
                     <td>2026-03-10</td>
                     <td>🏆 계약/낙찰</td>
                 </tr>
@@ -1847,6 +1824,35 @@
                 </div>
             </div>
             
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(27)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-purple">수의계약</span>
+                        <span class="badge badge-type">수의계약</span>
+                        
+                    </div>
+                    <div class="amount-tag">9,646,400</div>
+                </div>
+                <div class="card-title">[충북] 아파트 영업배상 책임보험</div>
+                <div class="card-hint">계약업체: 메리츠화재 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-27">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 2026-03-10</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-03-30~2027-03-30</div>
+                    <div><strong>⚖️ 계약방식:</strong> 수의계약</div>
+                    <div><strong>🏢 발주단지:</strong> 더샵청주퍼스트파크아파트</div>
+                </div>
+
+                
+                
+                
             </div>
         </div>
         
@@ -1865,7 +1871,7 @@
             </div>
 
             <div class="card-body" id="card-body-28">
-                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
+                
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-03-03</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2026-03-03~2026-05-31</div>
@@ -1874,42 +1880,8 @@
                 </div>
 
                 
-            <div class="meta-row">
-                
-                <span>📞 0432958006</span>
-                <span>🏘️ 11개동 (1112세대)</span>
-            </div>
-            
                 
                 
-            <div class="participants-box">
-                <div class="participants-title">🏢 계약 체결 업체 상세</div>
-                <div class="table-responsive">
-                    <table class="sub-table">
-                        <thead>
-                            <tr>
-                                <th>순위</th>
-                                <th>회사명</th>
-                                <th>금액</th>
-                                <th>일자</th>
-                                <th>결과</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                <tr class="winner-row">
-                    <td>1</td>
-                    <td><strong>회계법인동행</strong></td>
-                    <td>960,000원 (부가세 별도)원</td>
-                    <td>2026-03-03</td>
-                    <td>🏆 계약/낙찰</td>
-                </tr>
-                
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
             </div>
         </div>
         
