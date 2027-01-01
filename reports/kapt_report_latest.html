@@ -284,13 +284,13 @@
                 <span class="kakao-badge">실시간 감시</span>
             </div>
         </div>
-        <div class="header-desc">🟢 K-apt 공시 실시간 감시 | 2027-01-01 01:11:23 기준 (5분 자동 갱신)</div>
+        <div class="header-desc">🟢 K-apt 공시 실시간 감시 | 2027-01-01 17:56:28 기준 (5분 자동 갱신)</div>
     </div>
 
     <!-- 필터 바 -->
     <div class="share-bar">
-        <div class="btn-filter active" onclick="applyFilter('ALL', this)">전체 (36)</div>
-        <div class="btn-filter" onclick="applyFilter('PUBLIC', this)">공개입찰 (0)</div>
+        <div class="btn-filter active" onclick="applyFilter('ALL', this)">전체 (38)</div>
+        <div class="btn-filter" onclick="applyFilter('PUBLIC', this)">공개입찰 (2)</div>
         <div class="btn-filter" onclick="applyFilter('PRIVATE', this)">수의계약 (36)</div>
         <div class="btn-filter" onclick="applyFilter('WARN', this)">감사주의 (36)</div>
     </div>
@@ -298,11 +298,11 @@
     <!-- 통계 카드 -->
     <div class="stats-grid">
         <div class="stat-box">
-            <div class="stat-box-num">36</div>
+            <div class="stat-box-num">38</div>
             <div class="stat-box-lbl">전체</div>
         </div>
         <div class="stat-box blue">
-            <div class="stat-box-num">0</div>
+            <div class="stat-box-num">2</div>
             <div class="stat-box-lbl">공개입찰</div>
         </div>
         <div class="stat-box purple">
@@ -318,8 +318,72 @@
     <!-- 입찰 리스트 피드 -->
     <div class="feed-container">
         
-        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
+        <div class="bid-card filter-item" data-category="PUBLIC" data-status="-" data-risk="NORMAL">
             <div class="card-header" onclick="toggleCard(0)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-gray">-</span>
+                        <span class="badge badge-type">낙찰결과</span>
+                        
+                    </div>
+                    <div class="amount-tag">유찰</div>
+                </div>
+                <div class="card-title">[충북] 지능형 홈네트워크설비 유지관리용역 사업자 선정</div>
+                <div class="card-hint">상세 보기 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-0">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 더샵청주퍼스트파크아파트</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-05-22 17:00:00</div>
+                    <div><strong>⚖️ 계약방식:</strong> 최저 낙찰</div>
+                    <div><strong>🏢 발주단지:</strong> -</div>
+                </div>
+
+                
+                
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PUBLIC" data-status="-" data-risk="NORMAL">
+            <div class="card-header" onclick="toggleCard(1)">
+                <div class="header-top">
+                    <div class="badges-row">
+                        <span class="badge badge-gray">-</span>
+                        <span class="badge badge-type">낙찰결과</span>
+                        
+                    </div>
+                    <div class="amount-tag">유찰</div>
+                </div>
+                <div class="card-title">[충북] 지능형 홈네트워크설비 유지관리용역 사업자 선정</div>
+                <div class="card-hint">상세 보기 ▼</div>
+            </div>
+
+            <div class="card-body" id="card-body-1">
+                
+                <div class="meta-grid">
+                    <div><strong>📅 계약/등록일:</strong> 더샵청주퍼스트파크아파트</div>
+                    <div><strong>⏰ 마감/계약기간:</strong> 2026-05-11 13:00:00</div>
+                    <div><strong>⚖️ 계약방식:</strong> 최저 낙찰</div>
+                    <div><strong>🏢 발주단지:</strong> -</div>
+                </div>
+
+                
+            <div class="meta-row">
+                <span>🏢 관리업자: <strong>(주)백운에프엠</strong></span>
+                <span>📞 0432958006</span>
+                <span>🏘️ 11개동 (1112세대)</span>
+            </div>
+            
+                
+                
+            </div>
+        </div>
+        
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
+            <div class="card-header" onclick="toggleCard(2)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -332,7 +396,7 @@
                 <div class="card-hint">계약업체: (주)세스코 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-0">
+            <div class="card-body" id="card-body-2">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 「주택관리업자 및 사업자선정 지침」 [별표2]제6호 공사 및 용역 등의 금액이 500만원(부가가치세를 제외한 금액을 말한다) 이하인 경우로서, 2인 이상의 견적서를 받은 경우.</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-12-22</div>
@@ -382,7 +446,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(1)">
+            <div class="card-header" onclick="toggleCard(3)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -395,7 +459,7 @@
                 <div class="card-hint">계약업체: 하이테크린 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-1">
+            <div class="card-body" id="card-body-3">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 「주택관리업자 및 사업자선정 지침」 [별표2]제2호 공업적으로 생산된 제품으로서 별도의 가공(단순한 조립은 제외한다)없이 소비자의 생활에 사용할 수 있는 제품이나 그 부분품 또는 부속품을 구입하는 경우</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-12-22</div>
@@ -445,7 +509,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(2)">
+            <div class="card-header" onclick="toggleCard(4)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -458,7 +522,7 @@
                 <div class="card-hint">계약업체: 제이에스방제 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-2">
+            <div class="card-body" id="card-body-4">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 「주택관리업자 및 사업자선정 지침」 [별표2]제9호 계약기간이 만료되는 기존 사업자([별표 7]의 사업자로서 공사 사업자는 제외한다)의 사업수행실적을 관리규약에서 정하는 절차에 따라 평가하여 다시 계약이 필요하다고 영 제14조제1항에 따른 방법으로 입주자대표회의에서 의결(임대주택의 경우 임대사업자가 임차인대표회의와 협의)한 경우</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-12-22</div>
@@ -508,7 +572,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(3)">
+            <div class="card-header" onclick="toggleCard(5)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -521,7 +585,7 @@
                 <div class="card-hint">계약업체: 한국전기테스트 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-3">
+            <div class="card-body" id="card-body-5">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 「주택관리업자 및 사업자선정 지침」 [별표2]제6호 공사 및 용역 등의 금액이 500만원(부가가치세를 제외한 금액을 말한다) 이하인 경우로서, 2인 이상의 견적서를 받은 경우.</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-12-22</div>
@@ -571,7 +635,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(4)">
+            <div class="card-header" onclick="toggleCard(6)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -584,7 +648,7 @@
                 <div class="card-hint">계약업체: (주)뿌리나무병원 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-4">
+            <div class="card-body" id="card-body-6">
                 
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-12-22</div>
@@ -600,7 +664,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(5)">
+            <div class="card-header" onclick="toggleCard(7)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -613,7 +677,7 @@
                 <div class="card-hint">계약업체: 올픽마켓 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-5">
+            <div class="card-body" id="card-body-7">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최고가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-11-30</div>
@@ -663,7 +727,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
-            <div class="card-header" onclick="toggleCard(6)">
+            <div class="card-header" onclick="toggleCard(8)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -676,7 +740,7 @@
                 <div class="card-hint">계약업체: 에이치티엑세스주식회사 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-6">
+            <div class="card-body" id="card-body-8">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상 4호에 해당</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-11-30</div>
@@ -726,7 +790,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(7)">
+            <div class="card-header" onclick="toggleCard(9)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -739,7 +803,7 @@
                 <div class="card-hint">계약업체: 필밧데리 할인매장 오송 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-7">
+            <div class="card-body" id="card-body-9">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-11-30</div>
@@ -789,7 +853,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
-            <div class="card-header" onclick="toggleCard(8)">
+            <div class="card-header" onclick="toggleCard(10)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -802,7 +866,7 @@
                 <div class="card-hint">계약업체: 필밧데리 할인매장 오송 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-8">
+            <div class="card-body" id="card-body-10">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-11-30</div>
@@ -852,7 +916,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(9)">
+            <div class="card-header" onclick="toggleCard(11)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -865,7 +929,7 @@
                 <div class="card-hint">계약업체: 수백환경개발 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-9">
+            <div class="card-body" id="card-body-11">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 수의계약(재계약) 승인</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-10-28</div>
@@ -915,7 +979,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(10)">
+            <div class="card-header" onclick="toggleCard(12)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -928,8 +992,8 @@
                 <div class="card-hint">계약업체: (주)제이에스방재 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-10">
-                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 사업수행실적 평가 결과에 따른 수의계약(재계약) 승인</div>
+            <div class="card-body" id="card-body-12">
+                
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-10-28</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 20,000,000</div>
@@ -938,47 +1002,13 @@
                 </div>
 
                 
-            <div class="meta-row">
-                
-                <span>📞 충북 청주시 서원구 수곡로 20</span>
-                <span>🏘️ 0432958007개동 (11세대)</span>
-            </div>
-            
                 <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(2026-11-03원)</span></div>
                 
-            <div class="participants-box">
-                <div class="participants-title">🏢 계약 체결 업체 상세</div>
-                <div class="table-responsive">
-                    <table class="sub-table">
-                        <thead>
-                            <tr>
-                                <th>순위</th>
-                                <th>회사명</th>
-                                <th>금액</th>
-                                <th>일자</th>
-                                <th>결과</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                <tr class="winner-row">
-                    <td>1</td>
-                    <td><strong>(주)제이에스방재</strong></td>
-                    <td>20,000,000원 (부가세 별도)원</td>
-                    <td>2026-11-03</td>
-                    <td>🏆 계약/낙찰</td>
-                </tr>
-                
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
             </div>
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(11)">
+            <div class="card-header" onclick="toggleCard(13)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -991,7 +1021,7 @@
                 <div class="card-hint">계약업체: 신안종합상사 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-11">
+            <div class="card-body" id="card-body-13">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-09-29</div>
@@ -1041,7 +1071,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(12)">
+            <div class="card-header" onclick="toggleCard(14)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1054,7 +1084,7 @@
                 <div class="card-hint">계약업체: 한국미쓰비시엘리베이터(주) ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-12">
+            <div class="card-body" id="card-body-14">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 기존사업자 수의계약 승인</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-09-29</div>
@@ -1104,7 +1134,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(13)">
+            <div class="card-header" onclick="toggleCard(15)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1117,7 +1147,7 @@
                 <div class="card-hint">계약업체: (주)아파트허브 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-13">
+            <div class="card-body" id="card-body-15">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-08-27</div>
@@ -1167,7 +1197,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
-            <div class="card-header" onclick="toggleCard(14)">
+            <div class="card-header" onclick="toggleCard(16)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1180,7 +1210,7 @@
                 <div class="card-hint">계약업체: (주)원익피앤이 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-14">
+            <div class="card-body" id="card-body-16">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-08-27</div>
@@ -1230,7 +1260,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(15)">
+            <div class="card-header" onclick="toggleCard(17)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1243,8 +1273,8 @@
                 <div class="card-hint">계약업체: 한국미쓰비시엘리베이터(주) ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-15">
-                
+            <div class="card-body" id="card-body-17">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-07-29</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 812,000</div>
@@ -1253,13 +1283,47 @@
                 </div>
 
                 
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
                 <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(2026-08-03원)</span></div>
                 
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>한국미쓰비시엘리베이터(주)</strong></td>
+                    <td>812,000원 (부가세 별도)원</td>
+                    <td>2026-08-03</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             </div>
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(16)">
+            <div class="card-header" onclick="toggleCard(18)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1272,7 +1336,7 @@
                 <div class="card-hint">계약업체: (주)월드그린 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-16">
+            <div class="card-body" id="card-body-18">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자및사업자선정지침에 의거 수의계약 대상에 해당되며, 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-07-29</div>
@@ -1322,7 +1386,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
-            <div class="card-header" onclick="toggleCard(17)">
+            <div class="card-header" onclick="toggleCard(19)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1335,7 +1399,7 @@
                 <div class="card-hint">계약업체: 금호전기모터 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-17">
+            <div class="card-body" id="card-body-19">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자및사업자선정지침에 의거 수의계약 대상에 해당되며, 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-07-29</div>
@@ -1385,7 +1449,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
-            <div class="card-header" onclick="toggleCard(18)">
+            <div class="card-header" onclick="toggleCard(20)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1398,7 +1462,7 @@
                 <div class="card-hint">계약업체: 명진그린 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-18">
+            <div class="card-body" id="card-body-20">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 따른 수의계약 범위로서 최저가 제시</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-06-26</div>
@@ -1448,7 +1512,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(19)">
+            <div class="card-header" onclick="toggleCard(21)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1461,7 +1525,7 @@
                 <div class="card-hint">계약업체: (주)다온텍 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-19">
+            <div class="card-body" id="card-body-21">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 따른 수의계약 범위로서 최저가 제시</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-06-26</div>
@@ -1511,7 +1575,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(20)">
+            <div class="card-header" onclick="toggleCard(22)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1524,8 +1588,8 @@
                 <div class="card-hint">계약업체: 썬컴정보기술 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-20">
-                
+            <div class="card-body" id="card-body-22">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-05-29</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2,160,000</div>
@@ -1534,13 +1598,47 @@
                 </div>
 
                 
+            <div class="meta-row">
+                
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
                 <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(2026-04-27원)</span></div>
                 
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>썬컴정보기술</strong></td>
+                    <td>2,160,000원 (부가세 별도)원</td>
+                    <td>2026-04-27</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             </div>
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(21)">
+            <div class="card-header" onclick="toggleCard(23)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1553,7 +1651,7 @@
                 <div class="card-hint">계약업체: (주)충북디자인기획 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-21">
+            <div class="card-body" id="card-body-23">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-05-29</div>
@@ -1603,7 +1701,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(22)">
+            <div class="card-header" onclick="toggleCard(24)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1616,7 +1714,7 @@
                 <div class="card-hint">계약업체: 현대에이치티(주) ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-22">
+            <div class="card-body" id="card-body-24">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 입찰공고 2회 유찰에 따른 수의계약</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-05-29</div>
@@ -1666,7 +1764,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(23)">
+            <div class="card-header" onclick="toggleCard(25)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1679,8 +1777,8 @@
                 <div class="card-hint">계약업체: 사계종합괸리개발 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-23">
-                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 대상으로서 최저가 제시업체 선정</div>
+            <div class="card-body" id="card-body-25">
+                
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-04-24</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 3,410,000</div>
@@ -1689,47 +1787,13 @@
                 </div>
 
                 
-            <div class="meta-row">
-                
-                <span>📞 충북 청주시 서원구 수곡로 20</span>
-                <span>🏘️ 0432958007개동 (11세대)</span>
-            </div>
-            
                 <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(2026-05-11원)</span></div>
                 
-            <div class="participants-box">
-                <div class="participants-title">🏢 계약 체결 업체 상세</div>
-                <div class="table-responsive">
-                    <table class="sub-table">
-                        <thead>
-                            <tr>
-                                <th>순위</th>
-                                <th>회사명</th>
-                                <th>금액</th>
-                                <th>일자</th>
-                                <th>결과</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                <tr class="winner-row">
-                    <td>1</td>
-                    <td><strong>사계종합괸리개발</strong></td>
-                    <td>3,410,000원 (부가세 별도)원</td>
-                    <td>2026-05-11</td>
-                    <td>🏆 계약/낙찰</td>
-                </tr>
-                
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
             </div>
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(24)">
+            <div class="card-header" onclick="toggleCard(26)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1742,7 +1806,7 @@
                 <div class="card-hint">계약업체: 대동강화유리 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-24">
+            <div class="card-body" id="card-body-26">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상에 해당되며, 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-03-30</div>
@@ -1791,13 +1855,13 @@
             </div>
         </div>
         
-        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(25)">
+        <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="WARNING">
+            <div class="card-header" onclick="toggleCard(27)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
                         <span class="badge badge-type">수의계약</span>
-                        <span class="badge badge-caution">🔍 검토 요망</span>
+                        <span class="badge badge-warning">⚠️ 주의 필요</span>
                     </div>
                     <div class="amount-tag">2026-03-30</div>
                 </div>
@@ -1805,8 +1869,8 @@
                 <div class="card-hint">계약업체: 금호전기모터 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-25">
-                
+            <div class="card-body" id="card-body-27">
+                <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 주택관리업자 및 사업자선정지침에 의거 수의계약대상에 해당되며, 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-03-30</div>
                     <div><strong>⏰ 마감/계약기간:</strong> 2,800,000</div>
@@ -1815,13 +1879,47 @@
                 </div>
 
                 
-                <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(2026-03-30원)</span></div>
+            <div class="meta-row">
                 
+                <span>📞 충북 청주시 서원구 수곡로 20</span>
+                <span>🏘️ 0432958007개동 (11세대)</span>
+            </div>
+            
+                <div class="risk-tags-box"><span class="tag-item">📌 1천만원 이상 수의계약(2026-03-30원)</span><span class="tag-item">📌 장기수선계획 공사 수의계약 - 절차 검증 필요</span></div>
+                
+            <div class="participants-box">
+                <div class="participants-title">🏢 계약 체결 업체 상세</div>
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>회사명</th>
+                                <th>금액</th>
+                                <th>일자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                <tr class="winner-row">
+                    <td>1</td>
+                    <td><strong>금호전기모터</strong></td>
+                    <td>2,800,000원 (부가세 별도)원</td>
+                    <td>2026-03-30</td>
+                    <td>🏆 계약/낙찰</td>
+                </tr>
+                
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             </div>
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(26)">
+            <div class="card-header" onclick="toggleCard(28)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1834,7 +1932,7 @@
                 <div class="card-hint">계약업체: 회계법인동행 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-26">
+            <div class="card-body" id="card-body-28">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-02-26</div>
@@ -1884,7 +1982,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(27)">
+            <div class="card-header" onclick="toggleCard(29)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1897,7 +1995,7 @@
                 <div class="card-hint">계약업체: 현대해상화재보험(주) ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-27">
+            <div class="card-body" id="card-body-29">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-02-26</div>
@@ -1947,7 +2045,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(28)">
+            <div class="card-header" onclick="toggleCard(30)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -1960,7 +2058,7 @@
                 <div class="card-hint">계약업체: 삼성화재해상보험주식회사 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-28">
+            <div class="card-body" id="card-body-30">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-02-26</div>
@@ -2010,7 +2108,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(29)">
+            <div class="card-header" onclick="toggleCard(31)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -2023,7 +2121,7 @@
                 <div class="card-hint">계약업체: 메리츠화재메 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-29">
+            <div class="card-body" id="card-body-31">
                 <div style='margin-bottom:8px; font-size:12px; color:#475569;'><strong>📋 수의계약 사유:</strong> 수의계약 범위 대상으로서 최저가 제시업체 선정</div>
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-02-26</div>
@@ -2073,7 +2171,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(30)">
+            <div class="card-header" onclick="toggleCard(32)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -2086,7 +2184,7 @@
                 <div class="card-hint">계약업체: 메리츠화재 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-30">
+            <div class="card-body" id="card-body-32">
                 
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-02-26</div>
@@ -2102,7 +2200,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(31)">
+            <div class="card-header" onclick="toggleCard(33)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -2115,7 +2213,7 @@
                 <div class="card-hint">계약업체: 메리츠화재 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-31">
+            <div class="card-body" id="card-body-33">
                 
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-02-26</div>
@@ -2131,7 +2229,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(32)">
+            <div class="card-header" onclick="toggleCard(34)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -2144,7 +2242,7 @@
                 <div class="card-hint">계약업체: 메리츠화재 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-32">
+            <div class="card-body" id="card-body-34">
                 
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-02-26</div>
@@ -2160,7 +2258,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(33)">
+            <div class="card-header" onclick="toggleCard(35)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -2173,7 +2271,7 @@
                 <div class="card-hint">계약업체: (주)우리시스템 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-33">
+            <div class="card-body" id="card-body-35">
                 
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-01-26</div>
@@ -2189,7 +2287,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(34)">
+            <div class="card-header" onclick="toggleCard(36)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -2202,7 +2300,7 @@
                 <div class="card-hint">계약업체: (주)하이브원 ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-34">
+            <div class="card-body" id="card-body-36">
                 
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-01-26</div>
@@ -2218,7 +2316,7 @@
         </div>
         
         <div class="bid-card filter-item" data-category="PRIVATE" data-status="수의계약" data-risk="CAUTION">
-            <div class="card-header" onclick="toggleCard(35)">
+            <div class="card-header" onclick="toggleCard(37)">
                 <div class="header-top">
                     <div class="badges-row">
                         <span class="badge badge-purple">수의계약</span>
@@ -2231,7 +2329,7 @@
                 <div class="card-hint">계약업체: 한국미쓰비시엘리베이터(주) ▼</div>
             </div>
 
-            <div class="card-body" id="card-body-35">
+            <div class="card-body" id="card-body-37">
                 
                 <div class="meta-grid">
                     <div><strong>📅 계약/등록일:</strong> 2026-01-22</div>
